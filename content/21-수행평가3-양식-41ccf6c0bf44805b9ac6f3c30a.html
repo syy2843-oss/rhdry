@@ -1,0 +1,837 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>수행평가3 양식</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article class="page sans" id="41ccf6c0-bf44-805b-9ac6-f3c30a38d6eb"><header><h1 class="page-title" dir="auto">수행평가3 양식</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 class="" dir="auto" id="41ccf6c0-bf44-8049-82c1-e5d07df1b76e">1. 문제인식 및 제작동기(자세히)</h3><p class="" dir="auto" id="41ccf6c0-bf44-80e5-af09-f3357097bcb8">학교나 교실이나 화장실이나 손소독제를 내가 직접 누르는 방식은 나 뿐만 아니라 여러사람이 써서 위생에 대한 고민이 생겼다. 또한 누르는 방식은 너무 적게나오거나 너무 많이 나와서 불편했다. 핸드폰을 들고있는데 이 핸드폰을 둘데가 없으면 손소독제를 누르기 좀 어려웠던 부분도 있다. 그리고 코로나 시기에 이 손소독제를 감염자가 만지고 소독을 하면 그 후에 쓰는 사람들은 감염된 펌프를 쓰고 소독을 하는거니깐 약간 펌프를 누르기 꺼려서 나도 어떨땐 손소독을 하지 않았을때가 있었다.</p><p class="" dir="auto" id="41ccf6c0-bf44-801b-9fd0-edee5c5a275e">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-808d-9f2d-f9575aa276a0">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-8068-9e96-fc0961bfa3e2">2. 아이디어 탐색 및 선정 과정(어떻게 위의 문제를  해결하고자 노력했는지 과정 자세히)</h3><p class="" dir="auto" id="41ccf6c0-bf44-80a7-8435-ca19bc8498a3">학교나 병원이나 급식실 등 손소독제가 있지만 그 손소독제를 누르는 방식으로 옛날 코로나가 터졌을때의 이 손소독을 하려고 누르는 손소독제에 감염자가 손소독을 하려고 윗부분 펌프를 누르면 그 뒤에 쓸 사람들은 어떻게 되는건지 궁금해왔기도 하고 손을 소독하려다가 많은 사람들이 결국 그 펌프를 누름으로써 소독이 되는게 맞나 싶은 생각도 있었다. 그래서 바이러스가 저 손소독제로 소독이 되는건지 아니면 펌프로 인한 감염만 늘어나는건지 에 대한 해결방안이 없을까 고민하다가 이 주제를보게 되어 나는 하드웨어쪽에 좀 약해서 그나마 대중적인 걸로 기초 기반을 닦을려고 이 주제를 선정하게 되었다. 또한 이 문제를 해결하기 위해서 손을 대지 않고 자동으로 딱 맞는 양의 손소독제가 나오면 좋겠다는 생각을 해본결과 수업시간에 배운 아두이누랑 센서를 잘 활용하여 자동으로 나오는 손소독제는 어떤 원리로 작동할까 호기심이 생겼다. </p><p class="" dir="auto" id="41ccf6c0-bf44-80b5-8bed-ff5f8f4b2300">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-80ec-b540-c0e89318e21c">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-807a-a8fb-eb1009bd0295">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-80f9-92ff-c12b3b89f728">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-80cb-b2c8-e3c6e42b1f41">3. 구성한 시스템의 회로도(회로도 캡쳐 후 설명, 왜 비슷한 기능을 하는 전자소자 중에 이 부품을 골랐는지 등등)</h3><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(150).png" dir="ltr" id="41ccf6c0-bf44-803e-89d6-c9fc5f50982d"><a href="../assets/33b68e5add.webp"><img src="../assets/33b68e5add.webp" style="width:704px"/></a></figure><p class="" dir="auto" id="41ccf6c0-bf44-80a5-ae35-d89f87ea522e">아두이노 우노에 초음파 센서, 서보모터, 빨간색과 초록색 LED를 하나씩 연결해서 만든다. 먼저 아두이노의 5V와 GND를 브레드보드의 +, − 줄에 연결해서 모든 부품이 전원을 같이 쓸 수 있게 한다. 이렇게 하면 선이 짧아지고 회로도 훨씬 깔끔해진다고한다. 초음파 센서는 VCC를 5V에, GND를 GND에 연결하고 신호를 내보내는 TRIG 핀은 3번, 돌아오는 신호를 받는 ECHO 핀은 4번 디지털 핀에 연결한다. 서보모터는 빨간 선을 5V, 검은 선을 GND에 연결하고 각도를 조절하는 노란 신호선은 9번 핀에 연결한다. LED는 긴 다리가 +극이기 때문에 초록 LED의 긴 다리는 11번 핀, 빨간 LED의 긴 다리는 13번 핀에 꽂고 짧은 다리는 모두 GND에 연결한다.</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(151).png" dir="ltr" id="41ccf6c0-bf44-80e8-a5be-ca92278b809b"><a href="../assets/1155f4753c.webp"><img src="../assets/1155f4753c.webp" style="width:704px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(152).png" dir="ltr" id="41ccf6c0-bf44-80d5-adaa-d246a6a82b63"><a href="../assets/e00f8b1c6c.webp"><img src="../assets/e00f8b1c6c.webp" style="width:704px"/></a></figure><p class="" dir="auto" id="41ccf6c0-bf44-801b-9cb2-ea0e8590e02e">핀 번호도 이유를 생각해서 정한다. 서보모터는 PWM 신호로 각도를 조절하기 때문에 숫자 옆에 ~ 표시가 있는 PWM 핀 중 하나인 9번 핀에 연결한다. 초음파 센서의 TRIG와 ECHO는 신호를 켜고 끄기만 하면 되므로 일반 디지털 핀을 썼고, 배선이 헷갈리지 않도록 3번과 4번처럼 붙어 있는 번호로 정한다. LED도 켜고 끄기만 하면 되기 때문에 일반 디지털 핀에 연결했는데, 13번 핀은 보드에 있는 내장 LED와도 연결되어 있어 동작을 함께 확인할 수 있다는 장점이 있다.</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(153).png" dir="ltr" id="41ccf6c0-bf44-80d5-b338-cc20a75d2e39"><a href="../assets/c656fd0376.webp"><img src="../assets/c656fd0376.webp" style="width:704px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(149).png" dir="ltr" id="41ccf6c0-bf44-80ff-bfb5-e65c27bb00d8"><a href="../assets/4a415e1b62.webp"><img src="../assets/4a415e1b62.webp" style="width:704px"/></a></figure><p class="" dir="auto" id="41ccf6c0-bf44-8044-96a0-d87171abc8a0">부품을 고를 때는 비슷한 기능을 하는 여러 부품을 비교해 보았다. 손을 감지하는 센서로는 PIR 센서, 적외선 센서, 초음파 센서를 생각했다. PIR 센서는 사람이 있는지는 알 수 있지만 얼마나 가까이 있는지는 알 수 없고 적외선 센서는 햇빛이나 조명, 피부색에 따라 값이 달라질 수 있다는 단점이 있었다. 반면 초음파 센서는 거리를 cm 단위의 숫자로 알려 주기 때문에 '몇 cm 안에 들어오면 작동한다'처럼 기준을 정확하게 정할 수 있고 빛의 영향도 거의 받지 않아서 초음파 센서를 선택했다. 펌프를 누르는 부품으로는 DC 모터, 스텝모터, 서보모터를 비교했다. DC 모터는 계속 돌기만 해서 원하는 위치에 멈추게 하기 어렵고, 스텝모터는 정밀하지만 드라이버 모듈이 따로 필요해서 회로가 복잡해진다. 서보모터는 0도에서 180도 사이의 원하는 각도로 정확하게 움직이고 선 3개만으로 연결할 수 있어서, 펌프를 눌렀다가 다시 떼는 동작에 가장 잘 맞는다고 판단했다. 상태를 알려 주는 부품으로는 부저나 LCD도 생각했지만, 부저는 교실이나 복도에서 계속 소리가 나면 시끄러울 것 같았고 LCD는 비싸고 배선이 많았다. 그래서 신호등처럼 색깔만 보고도 바로 알 수 있는 LED를 사용해서 빨간색은 대기 중, 초록색은 분사 중을 나타내도록 했다.</p><p class="" dir="auto" id="41ccf6c0-bf44-8015-b64f-def5cb179112">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8040-bfa0-c09c7a29b6e7">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8040-9eb4-cd6e7820b07a">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-80ba-bf19-f0d4c95a7afe">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8015-a9a6-f07750d797a6">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-800f-a7aa-d96fbecb1d8e">4. 구성한 시스템의 코드(코드 부분이 상세히 드러나게 캡쳐, 코드를 구성한 과정과 이유에 대해서 서술)</h3><p class="" dir="auto" id="41ccf6c0-bf44-80c9-a977-fe31e9506a98">코드는 틴커캐드의 블록 코딩으로 만들었다. 가장 먼저 한 일은 변수를 만드는 것이었다. 초음파 센서로 잰 거리를 변수에 한 번 저장해 두면 조건문에서 그 값을 꺼내 쓰기만 하면 되기 때문에 센서를 여러 번 읽는 것보다 코드가 단순하고 이해하기도 쉽다. 그다음 '초음파 거리 센서 읽기' 블록을 사용해 트리거 핀은 3번, 에코 핀은 4번, 단위는 cm로 설정하고 이 값을 sonar 변수에 저장한다. 처음에 이 부분의 핀 번호를 회로와 다르게 설정하면 센서가 전혀 반응하지 않았기 때문에 회로에서 연결한 핀 번호와 코드의 핀 번호를 똑같이 맞추는 것이 중요하다는 것을 알게 되었다.</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(155).png" dir="ltr" id="41ccf6c0-bf44-8081-8127-ec807ca7202e"><a href="../assets/e4419f8815.webp"><img src="../assets/e4419f8815.webp" style="width:704px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7(156).png" dir="ltr" id="41ccf6c0-bf44-80ee-8fd8-fbae4cae52c0"><a href="../assets/b40d0d8f3f.webp"><img src="../assets/b40d0d8f3f.webp" style="width:704px"/></a></figure><p class="" dir="auto" id="41ccf6c0-bf44-8079-8eb0-e543e1d1e270">조건을 정하기 전에는 시뮬레이션에서 손 역할을 하는 물체를 앞뒤로 움직이면서 거리 값이 어떻게 변하는지 먼저 확인한다. 그래야 어느 정도 거리를 기준으로 삼을지 판단할 수 있었기 때문이다. 이 프로젝트에서는 손이 가까이 있는 경우와 없는 경우 두 가지 상황만 구분하면 되기 때문에 '만약 ~라면, 그렇지 않으면' 구조의 조건문을 사용한다. sonar 값이 150보다 작으면 9번 핀의 서보모터를 180도로 회전시켜 펌프를 누르게 하고 11번 핀의 초록 LED는 켜고 13번 핀의 빨간 LED는 끄도록 한다. 반대로 150 이상이면 서보모터를 0도로 돌려 원래 자리로 돌아오게 하고 초록 LED는 끄고 빨간 LED를 켜도록 한다. 한쪽 LED를 켤 때 다른 쪽은 반드시 끄도록 만든 이유는 두 LED가 동시에 켜져서 사용자가 상태를 헷갈리는 일을 막기 위해서이다. 그리고 손이 언제 올지 알 수 없기 때문에 센서가 쉬지 않고 계속 거리를 잴 수 있도록 전체 코드를 반복 블록 안에 넣는다.</p><p class="" dir="auto" id="41ccf6c0-bf44-80c9-9326-c6e1a88a97c4">코드를 완성한 뒤 시뮬레이션으로 작동을 확인해 본다. 물체가 285.5cm 떨어져 있을 때는 기준보다 멀기 때문에 서보모터가 0도에 머물러 있고 빨간 LED가 켜져 있다. 물체를 136.2cm까지 가까이 가져가자 서보모터가 회전하고 초록 LED가 켜지는 것을 확인할 수 있다. 이를 통해 코드가 의도한 대로 작동한다는 것을 확인한다.</p><p class="" dir="auto" id="41ccf6c0-bf44-8075-aca0-f5c2aea341f0">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8052-9353-d636c6ac2b20">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-803a-bd79-f9c8f586d2e8">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-80e9-a2a5-c953f08dbc4b">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-8039-9d82-f51d47aeafcf">5. 수학, 공학, 과학적 원리 및 기능 분석</h3><h3 class="" dir="auto" id="41ccf6c0-bf44-80f4-9db6-d7e90a6579b0">과학적 원리</h3><p class="" dir="auto" id="41ccf6c0-bf44-8001-b8da-fbf81b6f3c3b">가장 핵심이 되는 과학 원리는 소리의 반사다. 초음파 센서는 사람이 들을 수 없는 약 40kHz의 높은 소리를 내보낸다. 이 소리는 손에 부딪혀 되돌아오는 것을 받아들인다. 예를 들어 박쥐나 돌고래가 소리를 내고 되돌아오는 소리를 들어서 주변 물체의 위치를 알아내는 것과 같은 원리다. 서보모터는 전류가 흐르는 도선이 자석 근처에서 힘을 받는 전자기력을 이용해 회전한다. 서보모터 안에는 현재 각도를 알려 주는 가변저항이 들어 있어서 목표한 각도에 도착하면 그 자리에 멈출 수 있다. LED는 반도체에 전류가 흐를 때 전자가 에너지를 잃으면서 그 에너지를 빛으로 내보내는 원리로 빛을 낸다. 그리고 LED는 전류가 한쪽 방향으로만 흐르는 다이오드이기 때문에 긴 다리와 짧은 다리를 반대로 꽂으면 불이 켜지지 않는다.</p><p class="" dir="auto" id="41ccf6c0-bf44-801a-9a02-e2e7a827accc">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-80cf-a1ff-d03a7f072c2e">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-80eb-9214-fd27a92ca711">공학적 원리</h3><p class="" dir="auto" id="41ccf6c0-bf44-8092-b9c3-d9123caf7ada">입력, 처리, 출력의 구조로 이루어져 있다. 초음파 센서가 손까지의 거리라는 정보를 입력받고 나서 아두이노가 이 값을 기준과 비교해서 판단해 서보모터와 LED가 그 판단에 따라 움직이는 출력을 담당한다. 자동문이나 자동 수도꼭지처럼 우리 주변의 많은 자동화 기계도 이와 같은 구조로 작동한다. 또 서보모터의 각도를 조절할 때는 PWM이라는 방식을 사용한다. PWM은 신호를 매우 빠르게 켰다 껐다 하면서 신호가 켜져 있는 시간의 길이로 정보를 전달하는 방법이다. 서보모터는 이 PWM의 시간이 짧으면 0도 쪽으로 길면 180도 쪽으로 움직인다. 그리고 실제 부품으로 만들기 전에 틴커캐드에서 먼저 시뮬레이션을 해 본 것도 공학적인 설계 과정이라고 생각한다. 왜냐하면 실제 산업 현장에서도 비용과 시간을 아끼고 부품이 고장 나는 위험을 줄이기 위해 가상 시뮬레이션으로 먼저 검증하기 때문이다. 마지막으로 LED 색깔로 상태를 알려 주도록 만든 것은 사용하는 사람이 쉽게 이해할 수 있도록 고려한 사용자 중심 설계라고 볼 수 있다.</p><p class="" dir="auto" id="41ccf6c0-bf44-8086-9d43-ecaf7f5223c1">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8027-bc62-c5ae239fbb18">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-8043-9c40-f16b92a56d19">수학적 원리</h3><p class="" dir="auto" id="41ccf6c0-bf44-80ab-82bd-c4c68dc60c72">초음파 센서가 거리를 계산할 때는 거리 = 속력 × 시간 이라는 식을 사용한다. 하지만 초음파는 손까지 갔다가 다시 돌아오기 때문에 실제로 측정되는 시간은 왕복 시간이다. 그래서 손까지의 거리를 구하려면 계산한 값을 2로 나누어야 한다. 예를 들어 초음파가 돌아오는 데 0.008초가 걸렸다면 340 × 0.008 ÷ 2 = 1.36m로 약 136cm가 된다. 또 센서는 시간을 마이크로초 단위로 측정하기 때문에 cm로 나타내려면 변환 시켜야 한다. 코드의 ‘sonar &lt; 150’이라는 조건은 부등식으로 거리 값이 어느 범위에 있느냐에 따라 결과가 두 가지로 나뉜다. 서보모터의 경우 신호가 켜져 있는 시간이 길어질수록 회전 각도도 비례해서 커지는 관계를 가지고 있다.</p><p class="" dir="auto" id="41ccf6c0-bf44-80be-88cc-e66b9209b63c">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8035-810c-caaf58bc9e5a">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-80bf-9255-ff8a833b35aa">6. 본 프로젝트를 진행하면서 느낀점, 깨달은점</h3><p class="" dir="auto" id="41ccf6c0-bf44-801d-a0f9-cf86f6064da7">이번에 이 수행평가를 수행하면서 생활 속의 작은 불편함도 좋은 아이디어가 될 수 있다는 것을 느꼈다. 평소에 아무 생각 없이 누르던 손소독제지만 여러 사람이 같은 곳을 만진다는 작은 위생 문제가 있었다. 또 자동문이나 자동 수도꼭지처럼 복잡해 보이던 기계들도 결국 센서로 감지하고 조건을 판단해서 그에 맞게 움직이는 간단한 원리로 작동한다는 것을 알게 되었다. 과학시간에 배운 소리의 반사나 수학시간에 배운 '거리 = 속력 × 시간' 같은 내용이 실제 기계에 쓰이는 것을 보니 신기하고 학교에서 배운것들이 실제로 정말 쓸모가 있구나 라는 것을 알게되었다. 코드를 직접 해보면서 회로와 코드의 핀 번호가 하나만 달라도 작동하지 않는 것을 보고 꼼꼼하게 확인하는 습관이 중요하다는 것을 깨달았다. 그리고 기계를 만들 때는 작동하는 것만이 아니라 실제로 사용하는 사람의 입장까지 생각해야 한다는 것을 배웠다.</p><p class="" dir="auto" id="41ccf6c0-bf44-80b7-bd82-f76a6120f753">
+</p><p class="" dir="auto" id="41ccf6c0-bf44-8072-b3ff-c10bdd4fe76d">
+</p><h3 class="" dir="auto" id="41ccf6c0-bf44-80ca-b905-e9a286f1cee0">7. 추후 개선하고 싶은점</h3><p class="" dir="auto" id="41ccf6c0-bf44-80d6-893b-c3ce47429e2a">먼저 감지 거리를 줄이고 싶다. 지금은 기준값이 150cm라서 앞을 지나가는 사람에게도 반응할 수 있어서 손을 분사구 가까이 댔을 때만 작동하도록 약 10cm 정도로 바꾸고 싶다. 또 지금은 손이 있는 동안 서보모터가 계속 펌프를 누르고 있어서 소독제가 낭비될 수 있다. 그래서 1초 정도만 누른 뒤 자동으로 원래 자리로 돌아오도록 코드로 고치고 싶다. 그리고 실제 부품으로 만들 때를 대비해 LED에 220옴 정도의 저항을 연결해 회로를 더 안전하게 만들고 싶다. 나중에는 소독제가 떨어졌을 때 알려 주는 기능도 추가해서 실제로 학교에서 쓸 수 있는 장치로 만들어 보고 싶다.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><script>document.addEventListener('DOMContentLoaded',()=>{const box=document.createElement('div');box.id='portfolio-lightbox';box.innerHTML='<button aria-label="닫기">×</button><img alt="확대 이미지">';Object.assign(box.style,{display:'none',position:'fixed',inset:'0',zIndex:'99999',background:'rgba(8,12,24,.94)',alignItems:'center',justifyContent:'center',padding:'4vw'});const pic=box.querySelector('img');Object.assign(pic.style,{maxWidth:'92vw',maxHeight:'88vh',objectFit:'contain',borderRadius:'12px'});const close=()=>box.style.display='none';box.querySelector('button').onclick=close;box.onclick=e=>{if(e.target===box)close()};document.body.appendChild(box);document.querySelectorAll('img').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>{pic.src=im.src;box.style.display='flex'})});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})});</script></body></html>
